@@ -43,6 +43,16 @@ This repository ships one agent skill, `peer-qa-review`: Markdown instructions t
 
 With `batch-review.md`, the reviewer's agent runs Stage -1 and Stage 0 for every ticket, writes the bundles to files and hands them to sub-agents; only the reviewer's agent posts comments and transitions tickets.
 
+## ADR 1. Pass Stage 0 evidence through in the producer's format
+
+**Status:** Proposed, 2026-12-02.
+
+**Decision.** Keep the [Stage 0 wrapper](../skills/peer-qa-review/scripts/qa-gather.sh) as a discovery and invocation step. Leave repeated text lines and equivalent JSON fields in the form supplied by Jira. Replacing them here with line references or JSON paths would give readers of the same bundle two different formats depending on how they invoked the gatherer.
+
+**Evidence.** Ten observed QA commands wrote text to files. Seven subsequent whole-file reads and two filtered reads could be replayed. A separate paired test used the real wrapper with a frozen, anonymized producer response followed by the model's file read. Line references reduced the tool output from 884 to 828 tokens, while total model input and output rose from 32,384 to 32,534 across four attempts per format. The strict answer schema passed in 2/4 and 0/4. The original answers were unavailable for a retrospective verdict comparison. None of the observed commands requested JSON. The Jira producer records the [text comparison](https://github.com/netresearch/jira-skill/blob/6ad40a13f679f9d3286f358aeaa6a0141e68e3b3/docs/ARCHITECTURE.md#adr-5-keep-qa-text-self-contained) and the [JSON compatibility and size measurements](https://github.com/netresearch/jira-skill/blob/6ad40a13f679f9d3286f358aeaa6a0141e68e3b3/docs/ARCHITECTURE.md#adr-6-preserve-the-peer-qa-json-field-contract).
+
+**Revisit when** a recurring peer-review consumer reads duplicate evidence in its actual file selection or requests JSON and can resolve references. Compare the whole Stage 0 gather-and-read task on previously unused tickets. Count follow-up reads and check the exact verdict, reason, signal names, handover, links and independent verification state before comparing tokens per correct answer.
+
 ## Release flow
 
 A signed `v*` tag runs `.github/workflows/release.yml`, which calls the `netresearch/skill-repo-skill` release workflow: it checks that the tag is annotated and signed, builds `.zip` and `.tar.gz` archives of the skill, publishes `SHA256SUMS.txt` signed with Cosign (keyless) and build-provenance attestations for the archives.
