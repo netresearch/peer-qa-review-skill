@@ -12,7 +12,7 @@ This repository ships one agent skill, `peer-qa-review`: Markdown instructions t
 | Reviewer | The person who asks the agent to QA a ticket and owns the verdict. |
 | AI agent | Claude Code or another runtime implementing the [Agent Skills](https://agentskills.io) format. It loads `SKILL.md`, runs commands with the reviewer's privileges and writes the QA comment. |
 | Ticket system | Jira in the tested setup (`compatibility` in `SKILL.md`). Holds the ticket, comments, worklog and transitions. |
-| `jira-communication` skill | Companion skill from [netresearch/jira-skill](https://github.com/netresearch/jira-skill), installed separately as the `jira-integration` plugin. It holds the ticket-system credentials and performs all ticket I/O. |
+| `jira-communication` skill | Companion skill from [netresearch/jira-skill](https://github.com/lufox-digital/jira-skill), installed separately as the `jira-integration` plugin. It holds the ticket-system credentials and performs all ticket I/O. |
 | Code forge and hosts | Whatever the ticket's work touched (merge requests, pipelines, servers). The agent re-runs verification there with the reviewer's own access. |
 | Maintainers and CI | Change this repository through pull requests checked by `.github/workflows/`. |
 
