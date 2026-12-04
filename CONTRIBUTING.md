@@ -7,11 +7,11 @@ How to run the tests and what they cover is described in the [README](README.md#
 
 ## Checks on pull requests
 
-The organisation's [rules for dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings) ask a repository to name the checks that run on its pull requests. These checks run on every pull request:
+The organisation's [rules for dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings) ask a repository to name the checks that run on its pull requests. These checks run on every pull request:
 
 - Skill Validation (`.github/workflows/lint.yml`): skill structure, plugin manifest sync, markdownlint, yamllint, actionlint, JSON syntax, plugin and SKILL.md version checks, ShellCheck at style severity; its ruff and checkpoint-schema steps find no files here.
 - Skill Tests (`.github/workflows/tests.yml`).
-- Security (`.github/workflows/security.yml`): Betterleaks secret scanning of the git history, zizmor on the workflow files, Dependency Review (pull requests only), and Composer Audit with Opengrep SAST through the `security.yml` workflow of `lufox-digital/typo3-ci-workflows`. For Opengrep findings see the [organisation's static analysis rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast).
+- Security (`.github/workflows/security.yml`): Betterleaks secret scanning of the git history, zizmor on the workflow files, Dependency Review (pull requests only), and Composer Audit with Opengrep SAST through the `security.yml` workflow of `lufox-digital/typo3-ci-workflows`. For Opengrep findings see the [organisation's static analysis rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast).
 - Template drift (`.github/workflows/check-template-drift.yml`): fails when a file governed by the `skill` template of `lufox-digital/.github` differs from it; the intentional exceptions are listed in `.github/template.yaml`.
 - Eval Validation (`.github/workflows/eval-validate.yml`) and Harness Verification (`.github/workflows/harness-verify.yml`): reusable workflows of `lufox-digital/skill-repo-skill`.
 - Labeler (`.github/workflows/labeler.yml`): applies labels from `.github/labeler.yml` through a shared workflow of `lufox-digital/.github`, on `pull_request_target`, without checking out the pull request's code.

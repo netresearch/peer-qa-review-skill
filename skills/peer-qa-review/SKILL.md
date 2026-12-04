@@ -8,7 +8,7 @@ compatibility: "Requires a ticket system (Jira tested) and shell access. Compani
 metadata:
   author: Lufox Digital GmbH
   version: "1.0.1"
-  repository: https://github.com/netresearch/peer-qa-review-skill
+  repository: https://github.com/lufox-digital/peer-qa-review-skill
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/*) Bash(git:*) Bash(glab:*) Read Write Edit
 ---
 

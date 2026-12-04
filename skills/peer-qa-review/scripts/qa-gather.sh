@@ -102,7 +102,7 @@ cat >&2 <<'EOF'
 [qa-gather] Could not find the jira-communication skill.
 
 Install it from:
-  https://github.com/netresearch/jira-skill
+  https://github.com/lufox-digital/jira-skill
 
 Or if it's installed in a non-standard location, set:
   export CLAUDE_PLUGIN_ROOT=/path/to/your/claude/plugins/cache

@@ -30,7 +30,7 @@ Agent Skill following the [open standard](https://agentskills.io). Works with Cl
 composer require netresearch/peer-qa-review-skill
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin).
+Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 
 ### npm (Node Projects)
 
@@ -40,7 +40,7 @@ npm install --save-dev \
   github:netresearch/peer-qa-review-skill
 ```
 
-Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
+Requires [@netresearch/agent-skill-coordinator](https://github.com/lufox-digital/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
 
 ```json
 {
@@ -52,7 +52,7 @@ Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/n
 
 ## Companion skills (optional)
 
-- [`jira-communication`](https://github.com/netresearch/jira-skill) (public) — required for ticket I/O. In Stage 0, `qa-gather.sh` runs its `jira-qa-gather.py` script (`qa-gather.py` before jira-integration 3.13), or falls back to its `jira-issue.py`, `jira-comment.py` and `jira-worklog.py`.
+- [`jira-communication`](https://github.com/lufox-digital/jira-skill) (public) — required for ticket I/O. In Stage 0, `qa-gather.sh` runs its `jira-qa-gather.py` script (`qa-gather.py` before jira-integration 3.13), or falls back to its `jira-issue.py`, `jira-comment.py` and `jira-worklog.py`.
 - Internal team-specific skills (private to your org) — for project-list overrides, inventory CRUD (CMDB, IOS), announcement channels (Matrix / Slack / Email), and workflow-specific lifecycle rules. The skill defers to them with *"if your team has an internal IT/maintenance/ITSM skill, consult it for project-specific overrides."*
 
 ## Tests
@@ -71,7 +71,7 @@ The skill's Markdown is not executed; Skill Validation (`.github/workflows/lint.
 
 ## Dependencies
 
-- **Runtime of `qa-gather.sh`:** bash (3.2 or later), `find`, `dirname` and [uv](https://docs.astral.sh/uv/), plus the `jira-communication` skill of the `jira-integration` plugin from [netresearch/jira-skill](https://github.com/netresearch/jira-skill), installed through an agent plugin marketplace. The script locates that skill at run time below `$CLAUDE_PLUGIN_ROOT` or `$HOME/.claude/plugins/cache`; it is not declared in `composer.json` or `package.json`, because a Composer or npm install would not place it there. `uv` resolves the Python dependencies of the `jira-communication` scripts.
+- **Runtime of `qa-gather.sh`:** bash (3.2 or later), `find`, `dirname` and [uv](https://docs.astral.sh/uv/), plus the `jira-communication` skill of the `jira-integration` plugin from [netresearch/jira-skill](https://github.com/lufox-digital/jira-skill), installed through an agent plugin marketplace. The script locates that skill at run time below `$CLAUDE_PLUGIN_ROOT` or `$HOME/.claude/plugins/cache`; it is not declared in `composer.json` or `package.json`, because a Composer or npm install would not place it there. `uv` resolves the Python dependencies of the `jira-communication` scripts.
 - **Packaging:** `composer.json` requires `netresearch/composer-agent-skill-plugin`; `package.json` declares `@netresearch/agent-skill-coordinator` as a peer dependency. Both register the skill in the consuming project. No lock file is committed; the skill-repo validator requires that there is no `composer.lock`.
 - **Development and CI:** the pre-commit hooks are pinned by `rev:` in `.pre-commit-config.yaml`. The workflows call reusable workflows from `lufox-digital/skill-repo-skill`, `lufox-digital/.github` and (`security.yml`) `lufox-digital/typo3-ci-workflows` at `@main`; the third-party actions inside those are pinned to commit SHAs there.
 - **Tracking:** Renovate (`renovate.json`, extending `github>lufox-digital/renovate-config`) opens update pull requests, for example for the pre-commit hook revisions, and `.github/workflows/auto-merge-deps.yml` hands Renovate and Dependabot pull requests without a `deps-major` or `deps-no-automerge` label to the organisation's auto-merge workflow, which merges them after the pull request's other checks have passed. The licence and vulnerability rules for dependencies are those of the organisation's security policy linked below.
@@ -80,11 +80,11 @@ The skill's Markdown is not executed; Skill Validation (`.github/workflows/lint.
 
 This repository follows the Lufox organisation policies:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
 
 The architecture of this skill (actors, components, data flows) is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and its security assurance case (threat model, trust boundaries, countermeasures and limits) in [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md).
 
